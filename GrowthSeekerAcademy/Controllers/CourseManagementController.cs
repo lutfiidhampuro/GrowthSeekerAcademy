@@ -76,7 +76,7 @@ namespace GrowthSeekerAcademy.Controllers
             public string CouponCode { get; set; }
         }
 
-        //[Authorize]
+       
         [HttpPost("{courseId}/purchase")]
         public IActionResult postPurchase(int courseId ,purchaseDto dto)
         {

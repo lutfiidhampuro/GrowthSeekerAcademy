@@ -123,7 +123,7 @@ namespace GrowthSeekerAcademy.Controllers
 
             var claims = new[] {
                 new Claim("userId", user.Id.ToString()),
-                new Claim("role", user.Role ?? "")
+                new Claim("role", user.Role)
             };
 
             var token = new JwtSecurityToken(
