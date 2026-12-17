@@ -29,6 +29,12 @@ namespace GrowthSeekerAcademy.Controllers
                 price = x.Price
             }).ToList();
 
+
+            if(!string.IsNullOrWhiteSpace(title) )
+            {
+                query = query.Where(x => x.title != null && x.title.Contains(title, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            
             int totalCount = query.Count;
             int totalPages = (totalCount + size -1 )/ size;  
             query = query.Skip((page - 1) * size).Take(size).ToList();
